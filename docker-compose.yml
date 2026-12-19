@@ -1,0 +1,16 @@
+services:
+  ai-email-agent:
+    build: .
+    container_name: ai-email-agent
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - CONFIG_PATH=config.yaml
+      - DATABASE_PATH=data/email_agent.db
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data
+    restart: unless-stopped

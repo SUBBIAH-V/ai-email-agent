@@ -1,0 +1,187 @@
+classification:
+  confidence_threshold: 0.65
+  needs_review_folder: "Needs review"
+
+  # Adding, editing, or removing a category here requires NO Python code changes.
+  categories:
+    - name: Finance
+      description: "Invoices, payments, budgets, receipts, reimbursements and financial records"
+      keywords:
+        - invoice
+        - payment
+        - budget
+        - wire transfer
+        - remittance
+        - reconciliation
+        - reimbursement
+        - tax
+        - ledger
+        - billing
+        - receipt
+        - overdue balance
+        - accounts payable
+        - accounts receivable
+        - expense report
+        - bank statement
+
+    - name: Operations
+      description: "Logistics, delivery, shipping, inventory, warehousing and purchase orders"
+      keywords:
+        - purchase order
+        - delivery
+        - shipment
+        - shipping
+        - logistics
+        - warehouse
+        - inventory
+        - freight
+        - tracking number
+        - carrier
+        - customs
+        - dispatch
+        - supply chain
+        - stock level
+        - delayed delivery
+        - bill of lading
+        - po-
+
+    - name: Vendors
+      description: "Supplier communication, vendor onboarding, SLAs, quotes and vendor relationships"
+      keywords:
+        - vendor
+        - supplier
+        - quote
+        - quotation
+        - rfp
+        - rfq
+        - sla
+        - onboarding
+        - partner
+        - catalog
+        - vendor portal
+        - lead time
+        - price update
+        - supplier compliance
+        - account review
+
+    - name: HR
+      description: "Recruitment, interviews, employee records, onboarding, leave and payroll"
+      keywords:
+        - payroll
+        - recruitment
+        - interview
+        - candidate
+        - resume
+        - offer letter
+        - leave request
+        - pto
+        - vacation
+        - benefits
+        - employee
+        - onboarding
+        - performance review
+        - hr policy
+        - salary
+        - timesheet
+
+    - name: Sales
+      description: "Sales leads, proposals, demos, pricing negotiations and customer deals"
+      keywords:
+        - proposal
+        - lead
+        - prospect
+        - demo
+        - pipeline
+        - deal
+        - renewal
+        - upsell
+        - quote request
+        - customer inquiry
+        - enterprise plan
+        - discovery call
+        - pricing
+        - contract value
+        - closing
+
+    - name: Support
+      description: "Customer complaints, bug reports, outages, tickets and technical assistance"
+      keywords:
+        - complaint
+        - ticket
+        - bug
+        - issue
+        - outage
+        - error
+        - crash
+        - escalation
+        - technical support
+        - troubleshoot
+        - refund request
+        - broken
+        - login failed
+        - slow performance
+        - resolution
+
+    - name: Promotions
+      description: "Marketing emails, newsletters, discounts, webinars, events and promotional offers"
+      keywords:
+        - newsletter
+        - unsubscribe
+        - discount
+        - promo
+        - promotion
+        - sale
+        - offer
+        - limited time
+        - webinar
+        - event invite
+        - special deal
+        - save 20
+        - free trial
+        - digest
+        - product update
+
+    # Custom category defined purely through YAML (no code changes needed)
+    - name: Legal
+      description: "Contracts, NDAs, legal notices, compliance reviews and signature requests"
+      keywords:
+        - nda
+        - non-disclosure
+        - contract
+        - agreement
+        - signature
+        - docusign
+        - legal notice
+        - clause
+        - indemnification
+        - liability
+        - compliance
+        - terms of service
+        - privacy policy
+        - gdpr
+        - subpoena
+        - msa
+
+llm:
+  # Supported providers: "auto", "rule_based", "openai", "anthropic", "gemini", "ollama"
+  # "auto" selects the first provider with an API key configured, or falls back to rule_based.
+  provider: "auto"
+  temperature: 0.0
+  max_retries: 2
+  timeout_seconds: 25
+  models:
+    openai: "gpt-4o-mini"
+    anthropic: "claude-3-5-haiku-latest"
+    gemini: "gemini-2.0-flash"
+    ollama: "llama3.2"
+
+storage:
+  database_path: "data/email_agent.db"
+  emails_dir: "data/emails"
+  attachments_dir: "data/attachments"
+
+search:
+  top_k: 5
+  bm25_weight: 0.55
+  semantic_weight: 0.45
+  max_snippet_chars: 260
